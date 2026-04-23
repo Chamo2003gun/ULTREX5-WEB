@@ -1,0 +1,10 @@
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+.filters .active {
+  background: var(--color-primary);
+  color: #000;
+  border-color: var(--color-primary);
+}

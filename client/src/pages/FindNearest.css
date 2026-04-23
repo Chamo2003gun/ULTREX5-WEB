@@ -1,0 +1,160 @@
+.find-nearest-page {
+  min-height: 90vh;
+}
+
+.map-container {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-viz {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #030812;
+}
+
+.radar-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.03) 0%, transparent 70%);
+}
+
+.radar-circle::before, .radar-circle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(0, 229, 255, 0.05);
+  border-radius: 50%;
+}
+
+.radar-circle::before { width: 600px; height: 600px; }
+.radar-circle::after { width: 400px; height: 400px; }
+
+.scan-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  background: conic-gradient(from 0deg, rgba(0, 229, 255, 0.2) 0deg, transparent 90deg);
+  transform-origin: top left;
+  animation: radarRotate 4s linear infinite;
+  border-radius: 0 100% 0 0;
+  z-index: 1;
+}
+
+@keyframes radarRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.map-ui {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+}
+
+.location-prompt {
+  background: rgba(5, 11, 20, 0.8);
+  backdrop-filter: blur(20px);
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hub-info-panel {
+  background: rgba(5, 11, 20, 0.85);
+  backdrop-filter: blur(30px);
+  padding: 32px;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.hub-stats-v2 {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.v2-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.v2-label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.v2-value {
+  font-weight: 700;
+  color: #fff;
+}
+
+.hub-marker {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+}
+
+.marker-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 50%;
+  animation: pulseMarker 2s infinite;
+}
+
+@keyframes pulseMarker {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+.icon-box-glow {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  background: rgba(0, 229, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
